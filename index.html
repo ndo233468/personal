@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黎杜红玉 · 汉语国际教育 简历</title>
+    <!-- 干净、专业的简历风格，适配大学生求职/学术展示，加入点击播放视频功能，图片使用PNG格式 -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f2efe9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1.5rem;
+            line-height: 1.5;
+            color: #2d3c49;
+        }
+
+        /* 简历主卡片 */
+        .resume-card {
+            max-width: 1050px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px -10px rgba(65, 45, 35, 0.2), 0 8px 20px rgba(0,0,0,0.05);
+            padding: 2.5rem 2.8rem;
+            border: 1px solid #ece3db;
+            transition: all 0.2s ease;
+        }
+
+        /* 简历头部 */
+        .resume-header {
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #d9c9bb;
+            padding-bottom: 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .name-title h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            color: #3b2b23;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .name-title .sub {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #7b5f4b;
+            margin-top: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .flag-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f0e3d9;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            color: #4b3528;
+            border: 1px solid #dbbc9f;
+        }
+
+        .flag-badge span {
+            font-size: 1.5rem;
+        }
+
+        .quick-info {
+            text-align: right;
+            background: #faf5f0;
+            padding: 0.6rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 450;
+            color: #5d4233;
+            border: 1px solid #e8cfbc;
+            font-size: 1.05rem;
+        }
+
+        /* 网格布局：左列(教育/经历) 右列(照片/视频/语言/技能/联系) */
+        .resume-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 2.2rem;
+            margin: 1.8rem 0 1rem;
+        }
+
+        /* 左栏样式 */
+        .left-section {
+            background: #fbf9f7;
+            border-radius: 20px;
+            padding: 1.8rem 2rem;
+            border: 1px solid #e7dbd1;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 550;
+            color: #984a30;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 5px solid #c15d3b;
+            padding-left: 1rem;
+            letter-spacing: -0.2px;
+        }
+
+        .edu-item {
+            margin-bottom: 2.2rem;
+        }
+
+        .edu-item .year {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #6f4b37;
+            background: #edddd2;
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 30px;
+            margin-bottom: 0.6rem;
+            border: 1px solid #d8b8a2;
+        }
+
+        .edu-item .school {
+            font-size: 1.5rem;
+            font-weight: 570;
+            color: #1d3e53;
+            line-height: 1.3;
+        }
+
+        .edu-item .school span {
+            font-size: 0.95rem;
+            background: #e1e9ef;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            margin-left: 12px;
+            color: #1a506c;
+            font-weight: 400;
+            vertical-align: middle;
+        }
+
+        .edu-item .major {
+            font-size: 1.3rem;
+            font-weight: 430;
+            color: #465e6e;
+            margin-top: 0.2rem;
+        }
+
+        .edu-item .major-desc {
+            font-size: 1rem;
+            color: #5f4d40;
+            margin-top: 0.3rem;
+            background: #f2e7de;
+            padding: 0.6rem 1rem;
+            border-radius: 14px;
+        }
+
+        /* 实习/校园经历 */
+        .exp-item {
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        .exp-title {
+            font-weight: 600;
+            font-size: 1.15rem;
+            color: #2b3f4d;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .exp-desc {
+            color: #4d423a;
+            font-size: 0.98rem;
+            margin-left: 1.7rem;
+            margin-top: 0.2rem;
+            list-style-type: circle;
+            padding-left: 0.8rem;
+        }
+
+        /* 右栏样式 */
+        .right-section {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.8rem 1.8rem;
+            border: 1px solid #e3d5c9;
+            box-shadow: 0 8px 14px rgba(140, 100, 70, 0.05);
+        }
+
+        /* 照片/视频区域 - 作为点击播放的容器 */
+        .media-container {
+            background: #f6ede5;
+            border-radius: 18px;
+            padding: 0.9rem;
+            margin-bottom: 2rem;
+            border: 1px solid #ddcbbd;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .media-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 24px rgba(165, 110, 70, 0.2);
+        }
+
+        .media-placeholder {
+            width: 100%;
+            aspect-ratio: 1 / 1.1;
+            background: #f2e4d8;
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #8f6951;
+            border: 1px dashed #b28564;
+            font-weight: 400;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* 视频播放器样式 (默认隐藏) */
+        .video-player {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+        
+        /* 照片样式 - 使用PNG图片 */
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* 播放按钮覆盖层 */
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            border-radius: 14px;
+        }
+        
+        .media-container:hover .play-overlay {
+            opacity: 1;
+        }
+        
+        .play-button {
+            background: rgba(255, 255, 255, 0.9);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            color: #984a30;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .media-caption {
+            font-size: 0.85rem;
+            color: #9b765e;
+            margin-top: 0.4rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .switch-mode {
+            font-size: 0.8rem;
+            background: #e8d9cd;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            color: #6e4c39;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* 语言卡片 */
+        .lang-highlight {
+            background: #f9efe7;
+            border-radius: 24px;
+            padding: 1.4rem 1.4rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e1c9b9;
+        }
+
+        .lang-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 0;
+            border-bottom: 1px dashed #d7b9a4;
+            font-size: 1.1rem;
+        }
+
+        .lang-row:last-child {
+            border-bottom: none;
+        }
+
+        .lang-name {
+            font-weight: 550;
+            color: #4f3629;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-level {
+            background: #cfb4a2;
+            color: #2d1f17;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        /* 技能标签 */
+        .skill-block {
+            margin: 1.8rem 0 1.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.8rem;
+        }
+
+        .skill-tag {
+            background: #f4ede6;
+            padding: 0.45rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.93rem;
+            color: #4b3f36;
+            border: 1px solid #dac2b0;
+            font-weight: 450;
+        }
+
+        /* 联系条 */
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1rem;
+            margin: 0.9rem 0;
+            color: #3f332b;
+            background: #f9f2ea;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid #ebd8c9;
+        }
+
+        .contact-item i {
+            font-size: 1.3rem;
+            min-width: 28px;
+            color: #bb6d48;
+        }
+
+        .vietnam-tag {
+            background: #f1e4d9;
+            border-radius: 30px;
+            padding: 0.8rem 1.2rem;
+            margin-top: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #5d3d2b;
+            font-size: 0.95rem;
+            border: 1px solid #d2b49b;
+        }
+
+        .footer-note {
+            margin-top: 2.2rem;
+            text-align: center;
+            color: #927b69;
+            font-size: 0.9rem;
+            border-top: 1px solid #ddcdbf;
+            padding-top: 1.2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-note a {
+            color: #9e563f;
+            text-decoration: none;
+            border-bottom: 1px dotted #bc8268;
+        }
+
+        .footer-note a:hover {
+            color: #642e1a;
+        }
+
+        .quote {
+            text-align: right;
+            font-style: italic;
+            color: #8f715c;
+            margin-top: 0.7rem;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 750px) {
+            .resume-card { padding: 1.5rem; }
+            .resume-grid { grid-template-columns: 1fr; }
+            .resume-header { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+            .quick-info { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-card">
+        <!-- 头部 -->
+        <div class="resume-header">
+            <div class="name-title">
+                <h1>黎杜红玉</h1>
+                <div class="sub">
+                    <span>汉语国际教育 · 本科在读</span>
+                    <span class="flag-badge">
+                        <span>🇻🇳</span> 越南社会主义共和国
+                    </span>
+                </div>
+            </div>
+            <div class="quick-info">
+                📍 四川外国语大学 · 2027届
+            </div>
+        </div>
+
+        <!-- 两栏内容 -->
+        <div class="resume-grid">
+            <!-- 左栏 -->
+            <div class="left-section">
+                <div class="section-title">
+                    <span>🎓</span> 教育背景
+                </div>
+                <div class="edu-item">
+                    <div class="year">2023 – 2027 (预期毕业)</div>
+                    <div class="school">
+                        四川外国语大学 <span>本科 · 全日制</span>
+                    </div>
+                    <div class="major">
+                        汉语国际教育
+                    </div>
+                    <div class="major-desc">
+                        主修课程：现代汉语、古代汉语、第二语言教学导论、跨文化交际、教育心理学、中华才艺
+                    </div>
+                </div>
+
+                <div class="section-title" style="margin-top: 2rem;">
+                    <span>📋</span> 实践经历
+                </div>
+                <div class="exp-item">
+                    <div class="exp-title">📌 留学生学生会 · 文化代表 (2024-2025)</div>
+                    <ul class="exp-desc">
+                        <li>组织“中越文化交流日”，吸引200+中外学生参与；</li>
+                        <li>协助国际学院新生入学引导，担任翻译及向导。</li>
+                    </ul>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-title">📌 川外附小 · 汉语教学实习 (2026春)</div>
+                    <ul class="exp-desc">
+                        <li>协助指导国际班学生汉语拼音及基础会话；</li>
+                        <li>设计互动游戏“越南水果汉语名”，获指导老师好评。</li>
+                    </ul>
+                </div>
+                <div class="exp-item">
+                    <div class="exp-title">📌 线上中文辅导志愿者 (2025-2026)</div>
+                    <ul class="exp-desc">
+                        <li>为越南河内中学生提供每周2小时汉语辅导；</li>
+                        <li>根据学生水平定制简单教案，累计服务60+小时。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 右栏：照片/视频区域 + 其他信息 -->
+            <div class="right-section">
+                <!-- 媒体容器 - 点击切换照片和视频播放，使用PNG图片 -->
+                <div class="media-container" id="mediaContainer" onclick="playVideo()">
+                    <div class="media-placeholder" id="mediaPlaceholder">
+                        <!-- 默认显示PNG图片 - 使用指定路径的图片.png -->
+                        <img src="file:///C:/Users/Administrator/Desktop/图片.png" 
+                             alt="黎杜红玉照片" 
+                             class="profile-image" 
+                             id="profileImage"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\' viewBox=\'0 0 200 200\'%3E%3Crect width=\'200\' height=\'200\' fill=\'%23f2e4d8\'/%3E%3Ctext x=\'50\' y=\'115\' font-family=\'Arial\' font-size=\'14\' fill=\'%238f6951\'%3E图片未找到%3C/text%3E%3C/svg%3E';">
+                        
+                        <!-- 视频元素，初始隐藏，使用桌面视频.mp4 -->
+                        <video class="video-player" id="videoPlayer" controls>
+                            <source src="file:///C:/Users/Administrator/Desktop/视频.mp4" type="video/mp4">
+                            您的浏览器不支持视频播放。
+                        </video>
+                        
+                        <!-- 播放按钮覆盖层 -->
+                        <div class="play-overlay" id="playOverlay">
+                            <div class="play-button">▶</div>
+                        </div>
+                    </div>
+                    <div class="media-caption">
+                        <span id="mediaCaption">🖼️ 个人照片 · 点击播放视频</span>
+                        <button class="switch-mode" onclick="switchToPhoto(event)">返回照片</button>
+                    </div>
+                </div>
+
+                <!-- 语言高亮 -->
+                <div class="lang-highlight">
+                    <div style="display:flex; align-items:center; gap: 8px; margin-bottom: 0.8rem; color: #7d4d32;">
+                        <span style="font-size: 1.5rem;">🌐</span>
+                        <span style="font-weight: 550; font-size: 1.2rem;">语言能力</span>
+                    </div>
+                    <div class="lang-row">
+                        <span class="lang-name"><span>🇻🇳</span> 越南语</span>
+                        <span class="lang-level">母语</span>
+                    </div>
+                    <div class="lang-row">
+                        <span class="lang-name"><span>🇨🇳</span> 汉语</span>
+                        <span class="lang-level">HSK 6级</span>
+                    </div>
+                    <div class="lang-row">
+                        <span class="lang-name"><span>🇬🇧</span> 英语</span>
+                        <span class="lang-level">CET-4 (读写良好)</span>
+                    </div>
+                    <div class="lang-row">
+                        <span class="lang-name"><span>🇰🇷</span> 韩语</span>
+                        <span class="lang-level">基础会话</span>
+                    </div>
+                </div>
+
+                <!-- 专业技能 -->
+                <div class="skill-block">
+                    <div style="font-weight: 550; color: #5c4234; margin-bottom: 0.5rem;">⚙️ 专业能力</div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">汉语教学</span>
+                        <span class="skill-tag">中越语言对比</span>
+                        <span class="skill-tag">跨文化沟通</span>
+                        <span class="skill-tag">教育心理学</span>
+                        <span class="skill-tag">HSK辅导</span>
+                        <span class="skill-tag">剪纸/书法基础</span>
+                        <span class="skill-tag">Office</span>
+                        <span class="skill-tag">基础翻译</span>
+                    </div>
+                </div>
+
+                <!-- 联系方式 -->
+                <div style="margin: 1.2rem 0 0.5rem;">
+                    <div style="font-weight: 550; color: #5c4234; margin-bottom: 0.8rem;">📬 联系方式</div>
+                    <div class="contact-item"><i>📧</i> ldhuy@stu.sisu.edu.cn</div>
+                    <div class="contact-item"><i>📱</i> +86 188-8383-*** (重庆)</div>
+                    <div class="contact-item"><i>💬</i> WeChat: LeHongNgoc2027</div>
+                </div>
+
+                <!-- 越南小注 -->
+                <div class="vietnam-tag">
+                    <span>🇻🇳</span> 来自越南海防 · 在重庆体验火锅与河粉的完美融合
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div class="footer-note">
+            <span>四川外国语大学 · 汉语国际教育 2023-2027</span>
+            <span>|</span>
+            <a href="#">黎杜红玉</a>
+            <span>· 简历风格 · 开放机会</span>
+        </div>
+        <div class="quote">
+            “致力于成为中越语言文化之桥”
+        </div>
+    </div>
+
+    <!-- 极简水印 -->
+    <div style="position: fixed; bottom: 8px; right: 20px; opacity: 0.1; font-size: 3rem; pointer-events: none;">📄</div>
+
+    <script>
+        // 获取元素
+        const profileImage = document.getElementById('profileImage');
+        const videoPlayer = document.getElementById('videoPlayer');
+        const playOverlay = document.getElementById('playOverlay');
+        const mediaCaption = document.getElementById('mediaCaption');
+        const mediaContainer = document.getElementById('mediaContainer');
+        
+        // 当前模式：'photo' 或 'video'
+        let currentMode = 'photo';
+        
+        // 点击主容器播放视频
+        function playVideo() {
+            if (currentMode === 'photo') {
+                // 切换到视频模式
+                profileImage.style.display = 'none';
+                videoPlayer.style.display = 'block';
+                playOverlay.style.display = 'none'; // 播放时隐藏覆盖层
+                videoPlayer.play(); // 自动播放
+                mediaCaption.innerHTML = '🎬 个人视频 · 正在播放';
+                currentMode = 'video';
+            } else {
+                // 如果已经是视频模式且视频暂停，则播放；否则不做额外操作
+                if (videoPlayer.paused) {
+                    videoPlayer.play();
+                }
+            }
+        }
+        
+        // 返回照片模式
+        function switchToPhoto(event) {
+            event.stopPropagation(); // 防止触发外部容器的点击事件
+            
+            // 暂停视频
+            videoPlayer.pause();
+            videoPlayer.currentTime = 0; // 重置到开始
+            
+            // 切换显示
+            videoPlayer.style.display = 'none';
+            profileImage.style.display = 'block';
+            playOverlay.style.display = 'flex'; // 恢复覆盖层
+            
+            mediaCaption.innerHTML = '🖼️ 个人照片 · 点击播放视频';
+            currentMode = 'photo';
+        }
+        
+        // 视频播放结束后自动返回照片模式
+        videoPlayer.addEventListener('ended', function() {
+            switchToPhoto(new Event('click')); // 复用函数
+        });
+        
+        // 初始化：确保照片显示，视频隐藏
+        profileImage.style.display = 'block';
+        videoPlayer.style.display = 'none';
+        playOverlay.style.display = 'flex';
+    </script>
+</body>
+</html>
